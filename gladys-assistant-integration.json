@@ -1,0 +1,1010 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Pentair ScreenLogic",
+  "description": {
+    "en": "Control your Pentair pool: circuits, lights, heating, chemistry and pumps.",
+    "fr": "Pilotez votre piscine Pentair : circuits, éclairage, chauffage, chimie et pompes.",
+    "de": "Steuern Sie Ihren Pentair-Pool: Kreise, Licht, Heizung, Chemie und Pumpen.",
+    "es": "Controle su piscina Pentair: circuitos, luces, calefacción, química y bombas."
+  },
+  "version": "0.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-pentair-screenlogic:0.0.0",
+  "gladys_version": ">=5.1.0",
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/Gladys-Pentair-ScreenLogic/main/cover.png",
+  "categories": ["appliances", "leisure", "lighting"],
+  "transports": ["local", "cloud"],
+  "network_discovery": [
+    {
+      "type": "udp-active-broadcast",
+      "ports": [1444]
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Local connection",
+        "fr": "Connexion locale",
+        "de": "Lokale Verbindung",
+        "es": "Conexión local"
+      },
+      "description": {
+        "en": "Gladys talks to your ScreenLogic gateway (IntelliTouch, EasyTouch, SunTouch) on your local network. Leave the address empty to let Gladys find the gateway, or enter its IP address if it is on another network.",
+        "fr": "Gladys dialogue avec votre passerelle ScreenLogic (IntelliTouch, EasyTouch, SunTouch) sur votre réseau local. Laissez l'adresse vide pour que Gladys trouve la passerelle, ou saisissez son adresse IP si elle est sur un autre réseau.",
+        "de": "Gladys kommuniziert mit Ihrem ScreenLogic-Gateway (IntelliTouch, EasyTouch, SunTouch) im lokalen Netzwerk. Lassen Sie die Adresse leer, damit Gladys das Gateway findet, oder geben Sie seine IP-Adresse ein, wenn es sich in einem anderen Netzwerk befindet.",
+        "es": "Gladys se comunica con su pasarela ScreenLogic (IntelliTouch, EasyTouch, SunTouch) en su red local. Deje la dirección vacía para que Gladys encuentre la pasarela, o introduzca su dirección IP si está en otra red."
+      }
+    },
+    {
+      "key": "host",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Gateway address",
+        "fr": "Adresse de la passerelle",
+        "de": "Gateway-Adresse",
+        "es": "Dirección de la pasarela"
+      },
+      "description": {
+        "en": "IP address of the ScreenLogic gateway. Empty: automatic search on the local network.",
+        "fr": "Adresse IP de la passerelle ScreenLogic. Vide : recherche automatique sur le réseau local.",
+        "de": "IP-Adresse des ScreenLogic-Gateways. Leer: automatische Suche im lokalen Netzwerk.",
+        "es": "Dirección IP de la pasarela ScreenLogic. Vacía: búsqueda automática en la red local."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      }
+    },
+    {
+      "key": "port",
+      "type": "number",
+      "required": false,
+      "default": 80,
+      "min": 1,
+      "max": 65535,
+      "label": {
+        "en": "Gateway port",
+        "fr": "Port de la passerelle",
+        "de": "Gateway-Port",
+        "es": "Puerto de la pasarela"
+      },
+      "description": {
+        "en": "TCP port of the gateway on the local network (80 unless you changed it).",
+        "fr": "Port TCP de la passerelle sur le réseau local (80 sauf modification).",
+        "de": "TCP-Port des Gateways im lokalen Netzwerk (80, sofern nicht geändert).",
+        "es": "Puerto TCP de la pasarela en la red local (80 salvo que lo haya cambiado)."
+      }
+    },
+    {
+      "key": "remote",
+      "type": "section",
+      "label": {
+        "en": "Remote access (optional)",
+        "fr": "Accès à distance (facultatif)",
+        "de": "Fernzugriff (optional)",
+        "es": "Acceso remoto (opcional)"
+      },
+      "description": {
+        "en": "With the system name and the remote access password, Gladys can also reach the gateway through the Pentair remote service, as the ScreenLogic app does away from home. It is used when the local connection fails, or first if you turn off \"Prefer the local connection\".",
+        "fr": "Avec le nom du système et le mot de passe d'accès à distance, Gladys peut aussi joindre la passerelle via le service distant Pentair, comme l'application ScreenLogic hors de chez vous. Il sert si la connexion locale échoue, ou en premier si vous désactivez « Préférer la connexion locale ».",
+        "de": "Mit dem Systemnamen und dem Fernzugriffspasswort erreicht Gladys das Gateway auch über den Pentair-Ferndienst, wie die ScreenLogic-App unterwegs. Er wird genutzt, wenn die lokale Verbindung fehlschlägt, oder zuerst, wenn Sie „Lokale Verbindung bevorzugen“ deaktivieren.",
+        "es": "Con el nombre del sistema y la contraseña de acceso remoto, Gladys también puede llegar a la pasarela a través del servicio remoto de Pentair, como la aplicación ScreenLogic fuera de casa. Se usa si la conexión local falla, o primero si desactiva «Preferir la conexión local»."
+      }
+    },
+    {
+      "key": "system_name",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "System name",
+        "fr": "Nom du système",
+        "de": "Systemname",
+        "es": "Nombre del sistema"
+      },
+      "description": {
+        "en": "Printed on the gateway label and shown by the ScreenLogic app.",
+        "fr": "Imprimé sur l'étiquette de la passerelle et affiché par l'application ScreenLogic.",
+        "de": "Steht auf dem Etikett des Gateways und wird in der ScreenLogic-App angezeigt.",
+        "es": "Impreso en la etiqueta de la pasarela y mostrado por la aplicación ScreenLogic."
+      },
+      "placeholder": {
+        "en": "Pentair: XX-XX-XX",
+        "fr": "Pentair: XX-XX-XX",
+        "de": "Pentair: XX-XX-XX",
+        "es": "Pentair: XX-XX-XX"
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "en": "Remote access password",
+        "fr": "Mot de passe d'accès à distance",
+        "de": "Fernzugriffspasswort",
+        "es": "Contraseña de acceso remoto"
+      },
+      "description": {
+        "en": "Set in the ScreenLogic app (Settings, Remote access). Also sent to the gateway on the local network when it requires one.",
+        "fr": "Défini dans l'application ScreenLogic (Paramètres, Accès à distance). Également transmis à la passerelle en local si elle en exige un.",
+        "de": "In der ScreenLogic-App festgelegt (Einstellungen, Fernzugriff). Wird auch lokal an das Gateway gesendet, wenn es eines verlangt.",
+        "es": "Definida en la aplicación ScreenLogic (Ajustes, Acceso remoto). También se envía a la pasarela en local si la requiere."
+      }
+    },
+    {
+      "key": "refresh_interval",
+      "type": "number",
+      "required": false,
+      "default": 60,
+      "min": 10,
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "Seconds between two full reads of the pool. Changes made on a keypad or in the app arrive in real time anyway.",
+        "fr": "Secondes entre deux lectures complètes de la piscine. Les changements faits sur un clavier ou dans l'application arrivent de toute façon en temps réel.",
+        "de": "Sekunden zwischen zwei vollständigen Abfragen des Pools. Änderungen am Bedienteil oder in der App kommen ohnehin in Echtzeit an.",
+        "es": "Segundos entre dos lecturas completas de la piscina. Los cambios hechos en un teclado o en la aplicación llegan en tiempo real de todos modos."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      }
+    },
+    {
+      "key": "discover_gateways",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Search the local network",
+        "fr": "Rechercher sur le réseau local",
+        "de": "Lokales Netzwerk durchsuchen",
+        "es": "Buscar en la red local"
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "circuit_changed",
+      "label": {
+        "en": "A pool circuit turned on or off",
+        "fr": "Un circuit de la piscine s'allume ou s'éteint",
+        "de": "Ein Poolkreis wird ein- oder ausgeschaltet",
+        "es": "Un circuito de la piscina se enciende o apaga"
+      },
+      "description": {
+        "en": "A pump, light or feature circuit changed state, from Gladys, the Pentair app, a keypad or a schedule.",
+        "fr": "Un circuit (pompe, éclairage, équipement) a changé d'état, depuis Gladys, l'application Pentair, un clavier ou une programmation.",
+        "de": "Ein Kreis (Pumpe, Licht, Zusatzfunktion) hat seinen Zustand geändert, über Gladys, die Pentair-App, ein Bedienteil oder einen Zeitplan.",
+        "es": "Un circuito (bomba, luz, función) cambió de estado, desde Gladys, la aplicación Pentair, un teclado o una programación."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Circuit",
+            "fr": "Circuit",
+            "de": "Kreis",
+            "es": "Circuito"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "circuit_name",
+          "type": "string",
+          "label": {
+            "en": "Circuit name",
+            "fr": "Nom du circuit",
+            "de": "Name des Kreises",
+            "es": "Nombre del circuito"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state (on/off)",
+            "fr": "Nouvel état (on/off)",
+            "de": "Neuer Zustand (on/off)",
+            "es": "Nuevo estado (on/off)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heater_changed",
+      "label": {
+        "en": "Heating started or stopped",
+        "fr": "Le chauffage démarre ou s'arrête",
+        "de": "Heizung startet oder stoppt",
+        "es": "La calefacción arranca o se detiene"
+      },
+      "description": {
+        "en": "The heater or the solar heating of the pool or the spa started or stopped.",
+        "fr": "Le réchauffeur ou le chauffage solaire de la piscine ou du spa a démarré ou s'est arrêté.",
+        "de": "Die Heizung oder die Solarheizung von Pool oder Whirlpool ist an- oder ausgegangen.",
+        "es": "El calentador o la calefacción solar de la piscina o del spa arrancó o se detuvo."
+      },
+      "fields": [
+        {
+          "key": "body",
+          "type": "select",
+          "label": {
+            "en": "Body of water",
+            "fr": "Bassin",
+            "de": "Becken",
+            "es": "Vaso"
+          },
+          "options": [
+            {
+              "value": "pool",
+              "label": {
+                "en": "Pool",
+                "fr": "Piscine",
+                "de": "Pool",
+                "es": "Piscina"
+              }
+            },
+            {
+              "value": "spa",
+              "label": {
+                "en": "Spa",
+                "fr": "Spa",
+                "de": "Whirlpool",
+                "es": "Spa"
+              }
+            }
+          ]
+        },
+        {
+          "key": "heating",
+          "type": "select",
+          "label": {
+            "en": "Heating",
+            "fr": "Chauffage",
+            "de": "Heizung",
+            "es": "Calefacción"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "body",
+          "type": "string",
+          "label": {
+            "en": "Body of water (pool/spa)",
+            "fr": "Bassin (pool/spa)",
+            "de": "Becken (pool/spa)",
+            "es": "Vaso (pool/spa)"
+          }
+        },
+        {
+          "key": "heating",
+          "type": "string",
+          "label": {
+            "en": "Heating (on/off)",
+            "fr": "Chauffage (on/off)",
+            "de": "Heizung (on/off)",
+            "es": "Calefacción (on/off)"
+          }
+        },
+        {
+          "key": "water_temperature",
+          "type": "number",
+          "label": {
+            "en": "Water temperature",
+            "fr": "Température de l'eau",
+            "de": "Wassertemperatur",
+            "es": "Temperatura del agua"
+          }
+        }
+      ]
+    },
+    {
+      "key": "freeze_protection_changed",
+      "label": {
+        "en": "Freeze protection on or off",
+        "fr": "Protection antigel activée ou désactivée",
+        "de": "Frostschutz ein oder aus",
+        "es": "Protección antihielo activada o desactivada"
+      },
+      "description": {
+        "en": "The controller started or ended its freeze protection (pumps forced on in cold weather).",
+        "fr": "Le contrôleur a démarré ou terminé sa protection antigel (pompes forcées par grand froid).",
+        "de": "Die Steuerung hat den Frostschutz gestartet oder beendet (Pumpen bei Kälte zwangsweise an).",
+        "es": "El controlador inició o terminó su protección antihielo (bombas forzadas con frío)."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State (on/off)",
+            "fr": "État (on/off)",
+            "de": "Zustand (on/off)",
+            "es": "Estado (on/off)"
+          }
+        },
+        {
+          "key": "air_temperature",
+          "type": "number",
+          "label": {
+            "en": "Air temperature",
+            "fr": "Température de l'air",
+            "de": "Lufttemperatur",
+            "es": "Temperatura del aire"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "set_light_show",
+      "label": {
+        "en": "Pool lights: show or color",
+        "fr": "Éclairage piscine : ambiance ou couleur",
+        "de": "Poolbeleuchtung: Show oder Farbe",
+        "es": "Luces de la piscina: espectáculo o color"
+      },
+      "description": {
+        "en": "Send a show, a color or on/off to every color light (IntelliBrite, SAm, SAL, MagicStream...).",
+        "fr": "Envoie une ambiance, une couleur ou marche/arrêt à tous les projecteurs couleur (IntelliBrite, SAm, SAL, MagicStream...).",
+        "de": "Sendet eine Show, eine Farbe oder Ein/Aus an alle Farbscheinwerfer (IntelliBrite, SAm, SAL, MagicStream...).",
+        "es": "Envía un espectáculo, un color o encendido/apagado a todos los focos de color (IntelliBrite, SAm, SAL, MagicStream...)."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "show",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Show",
+            "fr": "Ambiance",
+            "de": "Show",
+            "es": "Espectáculo"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "All on",
+                "fr": "Tout allumer",
+                "de": "Alle an",
+                "es": "Todo encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "All off",
+                "fr": "Tout éteindre",
+                "de": "Alle aus",
+                "es": "Todo apagado"
+              }
+            },
+            {
+              "value": "sync",
+              "label": {
+                "en": "Color sync",
+                "fr": "Synchronisation",
+                "de": "Farbsynchronisation",
+                "es": "Sincronizar color"
+              }
+            },
+            {
+              "value": "swim",
+              "label": {
+                "en": "Color swim",
+                "fr": "Défilement",
+                "de": "Farbwechsel",
+                "es": "Barrido de color"
+              }
+            },
+            {
+              "value": "set",
+              "label": {
+                "en": "Color set",
+                "fr": "Couleurs fixes",
+                "de": "Farbset",
+                "es": "Conjunto de color"
+              }
+            },
+            {
+              "value": "party",
+              "label": {
+                "en": "Party",
+                "fr": "Fête",
+                "de": "Party",
+                "es": "Fiesta"
+              }
+            },
+            {
+              "value": "romance",
+              "label": {
+                "en": "Romance",
+                "fr": "Romance",
+                "de": "Romantik",
+                "es": "Romance"
+              }
+            },
+            {
+              "value": "caribbean",
+              "label": {
+                "en": "Caribbean",
+                "fr": "Caraïbes",
+                "de": "Karibik",
+                "es": "Caribe"
+              }
+            },
+            {
+              "value": "american",
+              "label": {
+                "en": "American",
+                "fr": "Américain",
+                "de": "Amerika",
+                "es": "Americano"
+              }
+            },
+            {
+              "value": "sunset",
+              "label": {
+                "en": "Sunset",
+                "fr": "Coucher de soleil",
+                "de": "Sonnenuntergang",
+                "es": "Atardecer"
+              }
+            },
+            {
+              "value": "royal",
+              "label": {
+                "en": "Royal",
+                "fr": "Royal",
+                "de": "Königlich",
+                "es": "Real"
+              }
+            },
+            {
+              "value": "blue",
+              "label": {
+                "en": "Blue",
+                "fr": "Bleu",
+                "de": "Blau",
+                "es": "Azul"
+              }
+            },
+            {
+              "value": "green",
+              "label": {
+                "en": "Green",
+                "fr": "Vert",
+                "de": "Grün",
+                "es": "Verde"
+              }
+            },
+            {
+              "value": "red",
+              "label": {
+                "en": "Red",
+                "fr": "Rouge",
+                "de": "Rot",
+                "es": "Rojo"
+              }
+            },
+            {
+              "value": "white",
+              "label": {
+                "en": "White",
+                "fr": "Blanc",
+                "de": "Weiß",
+                "es": "Blanco"
+              }
+            },
+            {
+              "value": "magenta",
+              "label": {
+                "en": "Magenta",
+                "fr": "Magenta",
+                "de": "Magenta",
+                "es": "Magenta"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "show",
+          "type": "string",
+          "label": {
+            "en": "Show sent",
+            "fr": "Ambiance envoyée",
+            "de": "Gesendete Show",
+            "es": "Espectáculo enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_water_setpoint",
+      "label": {
+        "en": "Set the water temperature setpoint",
+        "fr": "Régler la consigne de température de l'eau",
+        "de": "Wassertemperatur-Sollwert einstellen",
+        "es": "Ajustar la consigna de temperatura del agua"
+      },
+      "description": {
+        "en": "In the unit of the controller (°C or °F), kept within its limits.",
+        "fr": "Dans l'unité du contrôleur (°C ou °F), dans ses limites.",
+        "de": "In der Einheit der Steuerung (°C oder °F), innerhalb ihrer Grenzen.",
+        "es": "En la unidad del controlador (°C o °F), dentro de sus límites."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "body",
+          "type": "select",
+          "required": true,
+          "default": "pool",
+          "label": {
+            "en": "Body of water",
+            "fr": "Bassin",
+            "de": "Becken",
+            "es": "Vaso"
+          },
+          "options": [
+            {
+              "value": "pool",
+              "label": {
+                "en": "Pool",
+                "fr": "Piscine",
+                "de": "Pool",
+                "es": "Piscina"
+              }
+            },
+            {
+              "value": "spa",
+              "label": {
+                "en": "Spa",
+                "fr": "Spa",
+                "de": "Whirlpool",
+                "es": "Spa"
+              }
+            }
+          ]
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 104,
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "setpoint",
+          "type": "number",
+          "label": {
+            "en": "Setpoint applied",
+            "fr": "Consigne appliquée",
+            "de": "Angewendeter Sollwert",
+            "es": "Consigna aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_heat_mode",
+      "label": {
+        "en": "Set the heat mode",
+        "fr": "Régler le mode de chauffage",
+        "de": "Heizmodus einstellen",
+        "es": "Ajustar el modo de calefacción"
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "body",
+          "type": "select",
+          "required": true,
+          "default": "pool",
+          "label": {
+            "en": "Body of water",
+            "fr": "Bassin",
+            "de": "Becken",
+            "es": "Vaso"
+          },
+          "options": [
+            {
+              "value": "pool",
+              "label": {
+                "en": "Pool",
+                "fr": "Piscine",
+                "de": "Pool",
+                "es": "Piscina"
+              }
+            },
+            {
+              "value": "spa",
+              "label": {
+                "en": "Spa",
+                "fr": "Spa",
+                "de": "Whirlpool",
+                "es": "Spa"
+              }
+            }
+          ]
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Heat mode",
+            "fr": "Mode de chauffage",
+            "de": "Heizmodus",
+            "es": "Modo de calefacción"
+          },
+          "options": [
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "solar",
+              "label": {
+                "en": "Solar",
+                "fr": "Solaire",
+                "de": "Solar",
+                "es": "Solar"
+              }
+            },
+            {
+              "value": "solar_preferred",
+              "label": {
+                "en": "Solar preferred",
+                "fr": "Solaire de préférence",
+                "de": "Solar bevorzugt",
+                "es": "Solar preferente"
+              }
+            },
+            {
+              "value": "heater",
+              "label": {
+                "en": "Heater",
+                "fr": "Chauffage",
+                "de": "Heizung",
+                "es": "Calentador"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Heat mode applied",
+            "fr": "Mode appliqué",
+            "de": "Angewendeter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_chlorinator_output",
+      "label": {
+        "en": "Set the salt chlorinator output",
+        "fr": "Régler la production de l'électrolyseur",
+        "de": "Elektrolyseleistung einstellen",
+        "es": "Ajustar la producción del clorador salino"
+      },
+      "description": {
+        "en": "Chlorine production of the IntelliChlor, in percent, for the pool and optionally the spa.",
+        "fr": "Production de chlore de l'IntelliChlor, en pourcentage, pour la piscine et éventuellement le spa.",
+        "de": "Chlorproduktion des IntelliChlor in Prozent, für den Pool und optional den Whirlpool.",
+        "es": "Producción de cloro del IntelliChlor, en porcentaje, para la piscina y opcionalmente el spa."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "pool_output",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 100,
+          "label": {
+            "en": "Pool output (%)",
+            "fr": "Production piscine (%)",
+            "de": "Leistung Pool (%)",
+            "es": "Producción piscina (%)"
+          }
+        },
+        {
+          "key": "spa_output",
+          "type": "number",
+          "required": false,
+          "min": 0,
+          "max": 100,
+          "label": {
+            "en": "Spa output (%)",
+            "fr": "Production spa (%)",
+            "de": "Leistung Whirlpool (%)",
+            "es": "Producción spa (%)"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "pool_output",
+          "type": "number",
+          "label": {
+            "en": "Pool output (%)",
+            "fr": "Production piscine (%)",
+            "de": "Leistung Pool (%)",
+            "es": "Producción piscina (%)"
+          }
+        },
+        {
+          "key": "spa_output",
+          "type": "number",
+          "label": {
+            "en": "Spa output (%)",
+            "fr": "Production spa (%)",
+            "de": "Leistung Whirlpool (%)",
+            "es": "Producción spa (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "read_pool_status",
+      "label": {
+        "en": "Read the pool status",
+        "fr": "Lire l'état de la piscine",
+        "de": "Poolstatus lesen",
+        "es": "Leer el estado de la piscina"
+      },
+      "description": {
+        "en": "Fresh temperatures and chemistry, as variables for the next actions (a notification, a condition...).",
+        "fr": "Températures et chimie à jour, en variables pour les actions suivantes (une notification, une condition...).",
+        "de": "Aktuelle Temperaturen und Chemie als Variablen für die nächsten Aktionen (eine Benachrichtigung, eine Bedingung...).",
+        "es": "Temperaturas y química actualizadas, como variables para las siguientes acciones (una notificación, una condición...)."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "pool_temperature",
+          "type": "number",
+          "label": {
+            "en": "Pool temperature",
+            "fr": "Température piscine",
+            "de": "Pooltemperatur",
+            "es": "Temperatura piscina"
+          }
+        },
+        {
+          "key": "spa_temperature",
+          "type": "number",
+          "label": {
+            "en": "Spa temperature",
+            "fr": "Température spa",
+            "de": "Whirlpooltemperatur",
+            "es": "Temperatura spa"
+          }
+        },
+        {
+          "key": "air_temperature",
+          "type": "number",
+          "label": {
+            "en": "Air temperature",
+            "fr": "Température de l'air",
+            "de": "Lufttemperatur",
+            "es": "Temperatura del aire"
+          }
+        },
+        {
+          "key": "ph",
+          "type": "number",
+          "label": {
+            "en": "pH",
+            "fr": "pH",
+            "de": "pH",
+            "es": "pH"
+          }
+        },
+        {
+          "key": "orp",
+          "type": "number",
+          "label": {
+            "en": "ORP (mV)",
+            "fr": "Redox (mV)",
+            "de": "Redox (mV)",
+            "es": "ORP (mV)"
+          }
+        },
+        {
+          "key": "salt_ppm",
+          "type": "number",
+          "label": {
+            "en": "Salt (ppm)",
+            "fr": "Sel (ppm)",
+            "de": "Salz (ppm)",
+            "es": "Sal (ppm)"
+          }
+        },
+        {
+          "key": "heating",
+          "type": "boolean",
+          "label": {
+            "en": "Heating in progress",
+            "fr": "Chauffage en cours",
+            "de": "Heizung läuft",
+            "es": "Calefacción en curso"
+          }
+        },
+        {
+          "key": "freeze_protection",
+          "type": "boolean",
+          "label": {
+            "en": "Freeze protection active",
+            "fr": "Protection antigel active",
+            "de": "Frostschutz aktiv",
+            "es": "Protección antihielo activa"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "pool_overview",
+      "label": {
+        "en": "Pool overview",
+        "fr": "Aperçu de la piscine",
+        "de": "Poolübersicht",
+        "es": "Resumen de la piscina"
+      },
+      "description": {
+        "en": "Water and air temperatures, heating, freeze protection, circuits and lights.",
+        "fr": "Températures de l'eau et de l'air, chauffage, antigel, circuits et éclairage.",
+        "de": "Wasser- und Lufttemperatur, Heizung, Frostschutz, Kreise und Beleuchtung.",
+        "es": "Temperaturas del agua y del aire, calefacción, antihielo, circuitos y luces."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 20
+    },
+    {
+      "key": "pool_chemistry",
+      "label": {
+        "en": "Pool chemistry",
+        "fr": "Chimie de la piscine",
+        "de": "Poolchemie",
+        "es": "Química de la piscina"
+      },
+      "description": {
+        "en": "pH, ORP, salt, saturation index, tank levels and chlorinator output.",
+        "fr": "pH, redox, sel, indice de saturation, niveaux des bidons et production de l'électrolyseur.",
+        "de": "pH, Redox, Salz, Sättigungsindex, Behälterstände und Elektrolyseleistung.",
+        "es": "pH, ORP, sal, índice de saturación, niveles de depósitos y producción del clorador."
+      },
+      "icon": "activity"
+    }
+  ]
+}
