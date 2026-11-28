@@ -1,6 +1,6 @@
 {
   "name": "gladys-pentair-screenlogic",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Gladys Assistant external integration for Pentair ScreenLogic pool and spa automation.",
   "type": "module",

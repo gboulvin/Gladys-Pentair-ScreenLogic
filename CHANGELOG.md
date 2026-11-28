@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
 ### Added
 
 - Pentair ScreenLogic gateways (IntelliTouch, EasyTouch, SunTouch controllers):
@@ -31,4 +33,5 @@ the notes of the version's GitHub Release.
 - English, French, German and Spanish texts and documentation.
 - `SECURITY.md` and `CLAUDE.md`.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-Pentair-ScreenLogic/commits/main
+[Unreleased]: https://github.com/gboulvin/Gladys-Pentair-ScreenLogic/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/gboulvin/Gladys-Pentair-ScreenLogic/releases/tag/v1.0.0
